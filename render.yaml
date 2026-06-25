@@ -1,13 +1,25 @@
 services:
-  - type: web_service
-    name: tarik-ai-bot
-    env: docker
-    plan: free
-    healthCheckPath: /api/status
+  - type: web
+    name: tarik-ai-backend
+    env: node
+    buildCommand: npm install && npm run build:backend
+    startCommand: npm run start:backend
     envVars:
       - key: PORT
-        value: "3001"
-      - key: WP_BOT_BACKEND_URL
-        value: "" 
-      - key: VITE_BACKEND_URL
-        value: ""
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
